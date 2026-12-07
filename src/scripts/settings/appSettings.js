@@ -45,6 +45,19 @@ class AppSettings {
         return toBoolean(this.get('enableSmoothScroll'), !!browser.tizen);
     }
 
+    /**
+     * Get or set 'Enable pointer focus' state.
+     * @param {boolean|undefined} val - Flag to enable 'Enable pointer focus' or undefined.
+     * @return {boolean} 'Enable pointer focus' state.
+     */
+    enablePointerFocus(val) {
+        if (val !== undefined) {
+            return this.set('enablePointerFocus', val.toString());
+        }
+
+        return toBoolean(this.get('enablePointerFocus'), !!browser.tv);
+    }
+
     enableSystemExternalPlayers(val) {
         if (val !== undefined) {
             this.set('enableSystemExternalPlayers', val.toString());

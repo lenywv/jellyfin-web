@@ -579,8 +579,22 @@ export function scrollToElement(element, smooth) {
     doScroll(xScroller, scrollX, yScroller, scrollY, smooth);
 }
 
+let focusScrollSuspended = false;
+
+/**
+     * Temporarily suppresses focus-triggered scrolling (e.g. pointer hover focus on TV).
+     *
+     * @param {boolean} suspended - Whether focus-triggered scrolling is suspended.
+     */
+export function setFocusScrollSuspended(suspended) {
+    focusScrollSuspended = !!suspended;
+}
+
 if (isEnabled()) {
     dom.addEventListener(window, 'focusin', function(e) {
+        if (focusScrollSuspended) {
+            return;
+        }
         setTimeout(function() {
             scrollToElement(e.target, useSmoothScroll());
         }, 0);
@@ -590,5 +604,6 @@ if (isEnabled()) {
 export default {
     isEnabled: isEnabled,
     scrollTo: scrollTo,
-    scrollToElement: scrollToElement
+    scrollToElement: scrollToElement,
+    setFocusScrollSuspended: setFocusScrollSuspended
 };

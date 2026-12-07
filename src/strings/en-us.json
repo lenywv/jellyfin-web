@@ -319,6 +319,8 @@
     "EnableNextVideoInfoOverlayHelp": "At the end of a video, display info about the next video coming up in the current playlist.",
     "EnablePhotos": "Display the photos",
     "EnablePhotosHelp": "Images will be detected and displayed alongside other media files.",
+    "EnablePointerFocus": "Enable pointer hover focus",
+    "EnablePointerFocusHelp": "Move focus when hovering over items with a TV remote pointer (such as LG Magic Remote).",
     "EnableCardLayout": "Display visual CardBox",
     "EnableRewatchingNextUp": "Enable Rewatching in Next Up",
     "EnableRewatchingNextUpHelp": "Enable showing already watched episodes in 'Next Up' sections.",

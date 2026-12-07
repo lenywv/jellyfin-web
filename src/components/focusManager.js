@@ -491,6 +491,7 @@ export default {
         nav(sourceElement, 3, container, focusableElements);
     },
     sendText: sendText,
+    isFocusable: isFocusable,
     isCurrentlyFocusable: isCurrentlyFocusable,
     pushScope: pushScope,
     popScope: popScope,
