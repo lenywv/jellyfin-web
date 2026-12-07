@@ -34,6 +34,10 @@
     }
 }
 
+.layout-tv .listItem {
+    transition: background-color 180ms ease-out;
+}
+
 .listItem-withContentWrapper {
     flex-direction: column;
     align-items: flex-start;
@@ -271,6 +275,11 @@
     border-radius: 0.2em;
 }
 
+.layout-tv .listItem:focus {
+    border-radius: 0.35em;
+    outline: none;
+}
+
 .listItem:focus .secondary {
     color: inherit !important;
 }
@@ -279,8 +288,24 @@
     transition: transform 0.2s ease-out;
 }
 
+.layout-tv .listItem-focusscale {
+    transition: transform 180ms cubic-bezier(0.2, 0, 0.25, 1), background-color 180ms ease-out;
+}
+
 .listItem-focusscale:focus {
     transform: scale(1.025, 1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .listItem-focusscale,
+    .layout-tv .listItem,
+    .layout-tv .listItem-focusscale {
+        transition: none;
+    }
+
+    .listItem-focusscale:focus {
+        transform: none;
+    }
 }
 
 .paperList {

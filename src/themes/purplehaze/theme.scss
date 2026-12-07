@@ -264,13 +264,12 @@ progress::-webkit-progress-value {
 
 /* Custom scrollbar colours */
 .layout-desktop,
-.scrollY {
+html:not(.layout-tv) .scrollY {
     scrollbar-width: thin;
     scrollbar-color: #888 rgba(59, 59, 59, 0.5);
 }
 
-.layout-desktop ::-webkit-scrollbar,
-.layout-tv ::-webkit-scrollbar {
+.layout-desktop ::-webkit-scrollbar {
     height: 1em;
 }
 

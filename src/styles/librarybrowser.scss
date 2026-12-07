@@ -259,7 +259,7 @@
     flex-grow: 1;
     font-weight: 400 !important;
     margin: 0 !important;
-    border-radius: 0 !important;
+    border-radius: 0;
 
     [dir="ltr"] & {
         padding: 0.9em 0 0.9em 2.4em !important;
@@ -267,6 +267,29 @@
 
     [dir="rtl"] & {
         padding: 0.9em 2.4em 0.9em 0 !important;
+    }
+}
+
+.navMenuOption.emby-button {
+    border-radius: 0;
+}
+
+.layout-tv .navMenuOption {
+    transition: background-color 180ms ease-out;
+}
+
+.layout-tv .navMenuOption:focus {
+    border-radius: 0.35em;
+    outline: none;
+}
+
+.layout-tv .navMenuOption.show-focus:focus {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .layout-tv .navMenuOption {
+        transition: none;
     }
 }
 

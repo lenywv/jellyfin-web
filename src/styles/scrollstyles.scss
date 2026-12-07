@@ -36,7 +36,8 @@
 }
 
 .hiddenScrollY,
-.layout-tv .smoothScrollY {
+.layout-tv .smoothScrollY,
+.layout-tv .scrollY {
     -ms-overflow-style: none;
     scrollbar-width: none;
 

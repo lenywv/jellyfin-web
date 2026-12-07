@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "./palette" as palette;
 
 // Theme options
@@ -52,6 +53,17 @@ $surface-overlay: $background-paper !default;
 // Optional CSS gradient applied over $appBar-defaultBg on the header and detail ribbon.
 // Set to a CSS gradient value to enable; leave as none to use only the solid colour.
 $appBar-gradient: none !default;
+// Focus elevation & accent glow tokens for TV layout
+$card-focusGlow: color.change($secondary-main, $alpha: 0.4) !default;
+$card-focusElevationShadow: null !default;
+
+@if not $card-focusElevationShadow {
+    $card-focusElevationShadow: rgba(0, 0, 0, 0.7);
+
+    @if not $dark {
+        $card-focusElevationShadow: rgba(0, 0, 0, 0.25);
+    }
+}
 
 // Assign custom css variables not part of the MUI theme palette
 :root {
@@ -64,6 +76,12 @@ $appBar-gradient: none !default;
 * {
     scrollbar-width: thin;
     scrollbar-color: #3b3b3b #202020;
+}
+
+.layout-tv,
+.layout-tv * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .skinHeader,
@@ -483,6 +501,11 @@ a[data-role="button"],
     color: var(--jf-palette-primary-contrastText, $primary-contrastText);
 }
 
+.layout-tv .navMenuOption:not(.navMenuOption-selected):focus {
+    background-color: var(--jf-palette-action-focus, $action-focus);
+    color: inherit;
+}
+
 .emby-tab-button {
     color: var(--jf-palette-text-secondary, $text-secondary);
 }
@@ -563,16 +586,30 @@ a[data-role="button"],
     color: var(--jf-palette-primary-main, $primary-main) !important;
 }
 
-.card:focus .cardBox.visualCardBox,
-.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+// In TV layout, replace the thick solid border with a crisp accent focus ring and elevation shadow
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: transparent;
+}
+
+.layout-tv .card:focus .cardBox.visualCardBox,
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardPadder {
+    border-color: transparent;
+    box-shadow:
+        0 0 0 2.5px var(--jf-palette-secondary-main, $secondary-main),
+        0 10px 24px $card-focusElevationShadow,
+        0 0 14px $card-focusGlow;
+}
+
+html:not(.layout-tv) .card:focus .cardBox.visualCardBox,
+html:not(.layout-tv) .card:focus .cardBox:not(.visualCardBox) .cardScalable {
     border-color: var(--jf-palette-secondary-main, $secondary-main) !important;
     border-radius: var(--jf-card-borderRadius, $card-borderRadius);
 }
 
 // The show-focus border is 0.5em wide (see card.scss), so the outer ring's
 // border-radius must add that offset to stay flush with the card's corners.
-.card.show-focus:not(.show-animation) .cardBox.visualCardBox,
-.card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
+html:not(.layout-tv) .card.show-focus:not(.show-animation) .cardBox.visualCardBox,
+html:not(.layout-tv) .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
     border-radius: calc(var(--jf-card-borderRadius, $card-borderRadius) + 0.5em);
 }
 
@@ -584,10 +621,16 @@ a[data-role="button"],
     background-color: #3b3b3b;
 }
 
-.layout-desktop ::-webkit-scrollbar,
-.layout-tv ::-webkit-scrollbar {
+.layout-desktop ::-webkit-scrollbar {
     width: 0.4em;
     height: 0.4em;
+}
+
+.layout-tv::-webkit-scrollbar,
+.layout-tv ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 ::-webkit-scrollbar-thumb:horizontal,
