@@ -9,6 +9,7 @@ import './mediainfo.scss';
 import '../guide/programs.scss';
 import '../../elements/emby-button/emby-button';
 import * as userSettings from '../../scripts/settings/userSettings';
+import { getStreamBadges } from './streamBadges';
 
 function getTimerIndicator(item) {
     let status;
@@ -293,6 +294,17 @@ export function getMediaInfoHtml(item, options = {}) {
 
     if (options.starRating !== false) {
         html += getStarIconsHtml(item);
+    }
+
+    if (options.streamBadges === true) {
+        const streamBadges = getStreamBadges(item, {
+            mediaSourceId: options.mediaSourceId,
+            audioStreamIndex: options.audioStreamIndex
+        });
+
+        for (const badge of streamBadges) {
+            html += `<div class="mediaInfoItem ${badge.cssClass}">${escapeHtml(badge.text)}</div>`;
+        }
     }
 
     if (item.HasSubtitles && options.subtitles !== false) {

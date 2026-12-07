@@ -92,3 +92,32 @@
 .closedCaptionMediaInfoText {
     font-weight: bold;
 }
+
+.mediaInfoText.mediaInfoResolutionBadge {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: inherit;
+    background-color: rgba(0, 164, 220, 0.22);
+    border-color: rgba(0, 164, 220, 0.75);
+}
+
+.mediaInfoText.mediaInfoHdrBadge {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: inherit;
+    background-color: rgba(242, 176, 30, 0.2);
+    border-color: rgba(242, 176, 30, 0.75);
+}
+
+.mediaInfoText.mediaInfoDvBadge {
+    background-color: rgba(180, 80, 255, 0.2);
+    border-color: rgba(180, 80, 255, 0.75);
+}
+
+.mediaInfoText.mediaInfoAudioBadge {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: inherit;
+    background-color: rgba(128, 128, 128, 0.18);
+    border-color: rgba(128, 128, 128, 0.55);
+}

@@ -12,6 +12,7 @@ import type {
 } from 'types/base/common/shared/types';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { MiscInfo } from 'types/mediaInfoItem';
+import { getStreamBadges } from './streamBadges';
 import { PrimaryInfoOpts } from './type';
 
 function shouldShowFolderRuntime(
@@ -422,6 +423,25 @@ function addPhotoSize(
     }
 }
 
+function addStreamBadges(
+    showStreamBadges: boolean,
+    item: ItemDto,
+    mediaSourceId: NullableString,
+    audioStreamIndex: NullableNumber,
+    addMiscInfo: (val: MiscInfo) => void
+): void {
+    if (showStreamBadges) {
+        const badges = getStreamBadges(item, {
+            mediaSourceId,
+            audioStreamIndex
+        });
+
+        for (const badge of badges) {
+            addMiscInfo(badge);
+        }
+    }
+}
+
 interface UsePrimaryMediaInfoProps extends PrimaryInfoOpts {
     item: ItemDto;
 }
@@ -441,7 +461,10 @@ function usePrimaryMediaInfo({
     includeEpisodeTitleIndexNumber = false,
     showOfficialRatingInfo = false,
     showVideo3DFormatInfo = false,
-    showPhotoSizeInfo = false
+    showPhotoSizeInfo = false,
+    showStreamBadges = false,
+    mediaSourceId,
+    audioStreamIndex
 }: UsePrimaryMediaInfoProps) {
     const {
         EndDate,
@@ -556,6 +579,14 @@ function usePrimaryMediaInfo({
     addPhotoSize(showPhotoSizeInfo, MediaType, Width, Height, addMiscInfo);
 
     addAudioContainer(showAudioContainerInfo, Container, Type, addMiscInfo);
+
+    addStreamBadges(
+        showStreamBadges,
+        item,
+        mediaSourceId,
+        audioStreamIndex,
+        addMiscInfo
+    );
 
     return miscInfo;
 }

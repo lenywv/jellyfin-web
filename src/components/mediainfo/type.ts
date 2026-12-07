@@ -13,6 +13,9 @@ export interface PrimaryInfoOpts {
     showOfficialRatingInfo?: boolean;
     showVideo3DFormatInfo?: boolean;
     showPhotoSizeInfo?: boolean;
+    showStreamBadges?: boolean;
+    mediaSourceId?: string | null;
+    audioStreamIndex?: number | null;
 }
 
 export interface SecondaryInfoOpts {

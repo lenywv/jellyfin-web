@@ -571,8 +571,8 @@ function reloadFromItem(instance, page, params, item, user) {
 
     // Render the main information for the item
     renderName(item, page.querySelector('.nameContainer'), params.context);
-    renderDetails(page, instance, item, apiClient, params.context);
     renderTrackSelections(page, instance, item);
+    renderDetails(page, instance, item, apiClient, params.context);
 
     renderSeriesTimerEditor(page, item, apiClient, user);
     renderTimerEditor(page, item, apiClient, user);
@@ -965,14 +965,30 @@ function renderOverview(page, item) {
     }
 }
 
-function renderMiscInfo(page, item) {
+function getSelectedStreamOptions(page) {
+    const mediaSourceId = page.querySelector('.selectSource')?.value || null;
+    const rawAudioIndex = page.querySelector('.selectAudio')?.value;
+    const parsedAudioIndex = rawAudioIndex !== undefined && rawAudioIndex !== '' ? parseInt(rawAudioIndex, 10) : null;
+    const audioStreamIndex = parsedAudioIndex !== null && !Number.isNaN(parsedAudioIndex) ? parsedAudioIndex : null;
+
+    return {
+        mediaSourceId,
+        audioStreamIndex
+    };
+}
+
+function renderMiscInfo(page, item, options = {}) {
+    const selectedStreams = getSelectedStreamOptions(page);
     const primaryItemMiscInfo = page.querySelectorAll('.itemMiscInfo-primary');
 
     for (const miscInfo of primaryItemMiscInfo) {
         mediaInfo.fillPrimaryMediaInfo(miscInfo, item, {
             interactive: true,
             episodeTitle: false,
-            subtitles: false
+            subtitles: false,
+            streamBadges: true,
+            mediaSourceId: options.mediaSourceId ?? selectedStreams.mediaSourceId,
+            audioStreamIndex: options.audioStreamIndex ?? selectedStreams.audioStreamIndex
         });
 
         if (miscInfo.innerHTML && item.Type !== 'SeriesTimer') {
@@ -2085,6 +2101,9 @@ export default function (view, params) {
 
     function onPlayerChange() {
         renderTrackSelections(view, self, currentItem);
+        if (currentItem) {
+            renderMiscInfo(view, currentItem);
+        }
         setTrailerButtonVisibility(view, currentItem);
     }
 
@@ -2129,7 +2148,15 @@ export default function (view, params) {
             renderVideoSelections(view, self._currentPlaybackMediaSources);
             renderAudioSelections(view, self._currentPlaybackMediaSources);
             renderSubtitleSelections(view, self._currentPlaybackMediaSources);
+            if (currentItem) {
+                renderMiscInfo(view, currentItem);
+            }
             refreshSelectedVersion();
+        });
+        view.querySelector('.selectAudio').addEventListener('change', function () {
+            if (currentItem) {
+                renderMiscInfo(view, currentItem);
+            }
         });
         view.addEventListener('viewshow', function (e) {
             const page = this;
@@ -2140,6 +2167,7 @@ export default function (view, params) {
                 if (currentItem) {
                     libraryMenu.setTitle('');
                     renderTrackSelections(page, self, currentItem, true);
+                    renderMiscInfo(page, currentItem);
                     renderBackdrop(page, currentItem);
                     refreshSelectedVersion();
                 }
@@ -2202,6 +2230,7 @@ export default function (view, params) {
             renderVideoSelections(view, self._currentPlaybackMediaSources);
             renderAudioSelections(view, self._currentPlaybackMediaSources);
             renderSubtitleSelections(view, self._currentPlaybackMediaSources);
+            renderMiscInfo(view, currentItem);
         }).catch(function (err) {
             console.error('failed to load alternate version item', err);
         });

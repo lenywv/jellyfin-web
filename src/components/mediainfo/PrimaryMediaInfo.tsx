@@ -43,6 +43,9 @@ const PrimaryMediaInfo: FC<PrimaryMediaInfoProps> = ({
     showOfficialRatingInfo,
     showVideo3DFormatInfo,
     showPhotoSizeInfo,
+    showStreamBadges,
+    mediaSourceId,
+    audioStreamIndex,
     showStarRatingInfo = false,
     showCaptionIndicatorInfo = false,
     showCriticRatingInfo = false,
@@ -64,7 +67,10 @@ const PrimaryMediaInfo: FC<PrimaryMediaInfoProps> = ({
         includeEpisodeTitleIndexNumber,
         showOfficialRatingInfo,
         showVideo3DFormatInfo,
-        showPhotoSizeInfo
+        showPhotoSizeInfo,
+        showStreamBadges,
+        mediaSourceId,
+        audioStreamIndex
     });
     const {
         StartDate,
