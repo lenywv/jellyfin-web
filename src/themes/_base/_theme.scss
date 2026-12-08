@@ -65,6 +65,100 @@ $card-focusElevationShadow: null !default;
     }
 }
 
+// TV item detail surface, border, and poster elevation tokens
+$tv-detailSurface: null !default;
+$tv-detailSurfaceStrong: null !default;
+$tv-detailSurfaceFocus: null !default;
+$tv-detailDisabledSurface: null !default;
+$tv-detailBorder: null !default;
+$tv-detailBorderSubtle: null !default;
+$tv-detailDisabledBorder: null !default;
+$tv-detailButtonFocusBg: null !default;
+$tv-detailButtonFocusColor: null !default;
+$tv-posterShadow: null !default;
+$tv-detailPrimaryBg: color.change($primary-main, $alpha: 0.24) !default;
+$tv-detailPrimaryBorder: color.change($primary-main, $alpha: 0.65) !default;
+
+@if not $tv-detailSurface {
+    $tv-detailSurface: rgba(255, 255, 255, 0.07);
+
+    @if not $dark {
+        $tv-detailSurface: rgba(0, 0, 0, 0.05);
+    }
+}
+
+@if not $tv-detailSurfaceStrong {
+    $tv-detailSurfaceStrong: rgba(255, 255, 255, 0.1);
+
+    @if not $dark {
+        $tv-detailSurfaceStrong: rgba(0, 0, 0, 0.08);
+    }
+}
+
+@if not $tv-detailSurfaceFocus {
+    $tv-detailSurfaceFocus: rgba(255, 255, 255, 0.14);
+
+    @if not $dark {
+        $tv-detailSurfaceFocus: rgba(0, 0, 0, 0.1);
+    }
+}
+
+@if not $tv-detailDisabledSurface {
+    $tv-detailDisabledSurface: rgba(255, 255, 255, 0.04);
+
+    @if not $dark {
+        $tv-detailDisabledSurface: rgba(0, 0, 0, 0.03);
+    }
+}
+
+@if not $tv-detailBorder {
+    $tv-detailBorder: rgba(255, 255, 255, 0.16);
+
+    @if not $dark {
+        $tv-detailBorder: rgba(0, 0, 0, 0.18);
+    }
+}
+
+@if not $tv-detailBorderSubtle {
+    $tv-detailBorderSubtle: rgba(255, 255, 255, 0.12);
+
+    @if not $dark {
+        $tv-detailBorderSubtle: rgba(0, 0, 0, 0.12);
+    }
+}
+
+@if not $tv-detailDisabledBorder {
+    $tv-detailDisabledBorder: rgba(255, 255, 255, 0.08);
+
+    @if not $dark {
+        $tv-detailDisabledBorder: rgba(0, 0, 0, 0.08);
+    }
+}
+
+@if not $tv-detailButtonFocusBg {
+    $tv-detailButtonFocusBg: $text-primary;
+
+    @if not $dark {
+        $tv-detailButtonFocusBg: $primary-main;
+    }
+}
+
+@if not $tv-detailButtonFocusColor {
+    $tv-detailButtonFocusColor: $background-default;
+
+    @if not $dark {
+        $tv-detailButtonFocusColor: $common-white;
+    }
+}
+
+@if not $tv-posterShadow {
+    $tv-posterShadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    @if not $dark {
+        $tv-posterShadow: 0 14px 32px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+}
+
 // Assign custom css variables not part of the MUI theme palette
 :root {
     --jf-palette-background-defaultImage: #{$background-defaultImage};
@@ -174,6 +268,15 @@ html {
 
 .paper-icon-button-light.show-focus:focus {
     color: var(--jf-palette-secondary-main, $secondary-main);
+}
+
+.layout-tv .paper-icon-button-light.show-focus:focus {
+    background-color: var(--jf-palette-action-focus, $action-focus);
+    color: var(--jf-palette-text-primary, $text-primary);
+    box-shadow:
+        0 0 0 2px var(--jf-palette-secondary-main, $secondary-main),
+        0 4px 12px $card-focusElevationShadow,
+        0 0 10px $card-focusGlow;
 }
 
 .emby-scrollbuttons {
@@ -586,6 +689,15 @@ a[data-role="button"],
     color: var(--jf-palette-primary-main, $primary-main) !important;
 }
 
+.layout-tv .detailImageContainer {
+    --jf-card-borderRadius: 0.45em;
+}
+
+.layout-tv .detailImageContainer .cardPadder {
+    box-shadow: $tv-posterShadow;
+    border-radius: 0.45em;
+}
+
 // In TV layout, replace the thick solid border with a crisp accent focus ring and elevation shadow
 .layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable {
     border-color: transparent;
@@ -676,4 +788,80 @@ html:not(.layout-tv) .card.show-focus:not(.show-animation) .cardBox:not(.visualC
 .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__outer-circle,
 .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__inner-circle {
     color: var(--jf-palette-secondary-main, $secondary-main);
+}
+
+/* TV item details theme surface, typography, and focus polish */
+.layout-tv .itemName,
+.layout-tv .parentName,
+.layout-tv .detailSectionContent .tagline {
+    color: var(--jf-palette-text-primary, $text-primary);
+}
+
+.layout-tv .mainDetailButtons .detailButton {
+    background-color: $tv-detailSurfaceStrong;
+    border-color: $tv-detailBorderSubtle;
+    color: var(--jf-palette-text-primary, $text-primary);
+}
+
+.layout-tv .mainDetailButtons .btnPlay {
+    background-color: $tv-detailPrimaryBg;
+    border-color: $tv-detailPrimaryBorder;
+}
+
+.layout-tv .mainDetailButtons .detailButton.show-focus:focus {
+    background-color: $tv-detailButtonFocusBg;
+    border-color: transparent;
+    color: $tv-detailButtonFocusColor;
+    box-shadow:
+        0 0 0 2.5px var(--jf-palette-secondary-main, $secondary-main),
+        0 8px 20px $card-focusElevationShadow,
+        0 0 14px $card-focusGlow;
+}
+
+.layout-tv .trackSelections .selectContainer .detailTrackSelect {
+    background-color: $tv-detailSurface;
+    border-color: $tv-detailBorder;
+    color: var(--jf-palette-text-primary, $text-primary);
+}
+
+.layout-tv .trackSelections .selectContainer .detailTrackSelect:focus {
+    background-color: $tv-detailSurfaceFocus;
+    border-color: var(--jf-palette-secondary-main, $secondary-main) !important;
+    box-shadow:
+        0 0 0 2px var(--jf-palette-secondary-main, $secondary-main),
+        0 6px 16px $card-focusElevationShadow,
+        0 0 12px $card-focusGlow;
+}
+
+.layout-tv .trackSelections .selectContainer .detailTrackSelect:disabled {
+    background-color: $tv-detailDisabledSurface !important;
+    border-color: $tv-detailDisabledBorder !important;
+    color: var(--jf-palette-text-primary, $text-primary) !important;
+}
+
+.layout-tv .itemTagChip {
+    background-color: $tv-detailSurface;
+    border-color: $tv-detailBorderSubtle;
+    color: var(--jf-palette-text-secondary, $text-secondary);
+}
+
+.layout-tv .itemTagChip.show-focus:focus {
+    background-color: var(--jf-palette-secondary-main, $secondary-main);
+    border-color: var(--jf-palette-secondary-main, $secondary-main);
+    color: var(--jf-palette-secondary-contrastText, $secondary-contrastText);
+    box-shadow:
+        0 4px 12px $card-focusElevationShadow,
+        0 0 10px $card-focusGlow;
+}
+
+.layout-tv .detailsGroupItem > .focuscontainer-x {
+    color: var(--jf-palette-text-primary, $text-primary);
+}
+
+.layout-tv .detailsGroupItem .button-link.show-focus:focus {
+    background-color: var(--jf-palette-secondary-main, $secondary-main);
+    color: var(--jf-palette-secondary-contrastText, $secondary-contrastText) !important;
+    box-shadow:
+        0 3px 10px $card-focusElevationShadow,
+        0 0 10px $card-focusGlow;
 }

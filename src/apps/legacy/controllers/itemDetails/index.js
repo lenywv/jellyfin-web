@@ -1343,20 +1343,28 @@ function renderTags(page, item) {
         tags = [];
     }
 
+    const isTv = layoutManager.tv;
+    const linkClass = isTv ? 'button-link itemTagChip' : 'button-link';
+
     tags.forEach(tag => {
         const href = appRouter.getRouteUrl('tag', {
             tag,
             serverId: item.ServerId
         });
         tagElements.push(
-            `<a href="${href}" class="button-link" is="emby-linkbutton">`
+            `<a href="${href}" class="${linkClass}" is="emby-linkbutton">`
             + escapeHtml(tag)
             + '</a>'
         );
     });
 
     if (tagElements.length) {
-        itemTags.innerHTML = globalize.translate('TagsValue', tagElements.join(', '));
+        if (isTv) {
+            const label = escapeHtml(globalize.translate('Tags'));
+            itemTags.innerHTML = `<span class="itemTagsLabel">${label}</span><div class="itemTagsList">${tagElements.join('')}</div>`;
+        } else {
+            itemTags.innerHTML = globalize.translate('TagsValue', tagElements.join(', '));
+        }
         itemTags.classList.remove('hide');
     } else {
         itemTags.innerHTML = '';
